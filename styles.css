@@ -21,58 +21,52 @@ body {
 .top-strip {
     background: #0b3760;
     color: white;
-    padding: 8px 0;
+    padding: 6px 0;
     font-size: 14px;
 }
 
+.top-strip .container { padding-left: 20px; }
+
 .top-strip-content {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start; /* keep content at left */
     align-items: center;
+    gap: 24px;
 }
 
+.top-logo img { height: 36px; }
+
+/* contact group styled like screenshot */
 .top-contact-info {
     display: flex;
-    gap: 40px;
+    gap: 36px;
     align-items: center;
+    border-left: 1px solid rgba(255,255,255,0.18);
+    padding-left: 24px;
+    margin-left: 8px;
 }
 
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
+.contact-item { display: flex; align-items: center; gap: 12px; }
 
+/* circular icon badges */
 .contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
     font-size: 16px;
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.16);
 }
 
-.contact-label {
-    color: rgba(255, 255, 255, 0.8);
-    font-weight: 500;
-}
+.contact-label { color: rgba(255,255,255,0.75); font-weight: 600; font-size: 13px; }
+.contact-value { color: #e5efff; font-weight: 700; text-decoration: none; }
+.contact-value:hover { color: #ffffff; text-decoration: none; }
 
-.contact-value {
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-    transition: color 0.3s;
-}
-
-.contact-value:hover {
-    color: #f97316;
-}
-
-.top-cta {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.motivational-text {
-    font-weight: 600;
-    color: white;
-}
+/* hide CTA in top strip for cleaner look like screenshot */
+.top-cta { display: none; }
 
 .top-cta-button {
     background: #f97316;
@@ -106,34 +100,54 @@ body {
 }
 
 .header {
-    position: relative;
+    position: fixed; /* overlay hero */
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 1000;
+    background: transparent; /* remove white strip */
+    backdrop-filter: none;
+    box-shadow: none;
+    transition: all 0.3s ease;
 }
 
 .navbar {
-    background: white;
-    padding: 16px 0;
-    border-bottom: 1px solid #e9eef3;
-    box-shadow: 0 2px 12px rgba(13, 38, 76, 0.08);
-    margin: 15px 20px 0 20px;
-    border-radius: 50px;
-    border-bottom: none;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    margin: 8px 24px 0 24px;
+    border-radius: 0;
     overflow: visible;
     position: relative;
+    transition: all 0.3s ease;
+    backdrop-filter: none;
+    border: none;
 }
-
-/* Consistent navbar for all pages */
 
 /* Main navbar container */
 .navbar .container {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 14px 30px;
-    border-radius: inherit;
+    padding: 12px 30px;
+    border-radius: 999px; /* inner only pill */
+    background: #ffffff; /* white inner region */
+    box-shadow: 0 6px 28px rgba(11, 55, 96, 0.10);
 }
 
-.nav-brand img { height: 40px; }
+/* elevate inner container slightly on scroll if JS adds class */
+.navbar .container.elevated {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+}
+
+.nav-brand img { 
+    height: 45px; 
+    transition: transform 0.3s ease;
+}
+
+.nav-brand img:hover {
+    transform: scale(1.05);
+}
 
 .nav-content {
     display: flex;
@@ -155,7 +169,7 @@ body {
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 28px;
+    gap: 32px;
     align-items: center;
 }
 
@@ -163,42 +177,88 @@ body {
     text-decoration: none;
     color: #0b3760;
     font-weight: 700;
-    transition: color 0.3s;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    position: relative;
 }
 
-.nav-menu a:hover { color: #f97316; }
+.nav-menu a:hover { 
+    color: #f97316; 
+    transform: translateY(-1px);
+}
 
-.dropdown-arrow { font-size: 12px; margin-left: 5px; }
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 50%;
+    background: #f97316;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+.dropdown-arrow { 
+    font-size: 12px; 
+    margin-left: 5px; 
+    transition: transform 0.3s ease;
+}
+
+.dropdown:hover .dropdown-arrow {
+    transform: rotate(180deg);
+}
 
 /* vertical separator before CTA */
-.nav-separator { width: 1px; height: 28px; background: #e6e8ec; }
+.nav-separator { 
+    width: 1px; 
+    height: 28px; 
+    background: #e6e8ec; 
+}
 
 .cta-button {
-    background: #0b3760;
+    background: linear-gradient(135deg, #0b3760, #0d4373);
     color: white;
     border: none;
-    padding: 10px 14px 10px 20px;
-    border-radius: 28px;
+    padding: 12px 16px 12px 22px;
+    border-radius: 30px;
     font-weight: 800;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    transition: all 0.3s;
+    gap: 12px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 4px 15px rgba(11, 55, 96, 0.2);
 }
 
 .cta-button span {
     display: inline-grid;
     place-items: center;
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: #ffffff;
     color: #0b3760;
     font-weight: 800;
+    transition: all 0.3s ease;
 }
 
-.cta-button:hover { background: #0a2e51; transform: translateY(-2px); }
+.cta-button:hover { 
+    background: linear-gradient(135deg, #0a2e51, #083044);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(11, 55, 96, 0.3);
+}
+
+.cta-button:hover span {
+    background: #f97316;
+    color: white;
+    transform: rotate(45deg);
+}
 
 .mobile-menu-toggle {
     display: none;
@@ -242,16 +302,15 @@ body {
     .top-strip-content {
         flex-direction: column;
         gap: 8px;
-    }
-    
-    .top-contact-info {
-        gap: 20px;
         justify-content: center;
     }
     
-    .contact-item {
-        gap: 6px;
+    /* reset the right nudge on small screens */
+    .top-strip .container {
+        padding-left: 16px;
     }
+    
+    .top-contact-info, .top-cta { display: none; }
     
     .top-cta {
         flex-direction: column;
@@ -263,50 +322,205 @@ body {
         font-size: 12px;
     }
     
-    .top-cta-button {
-        font-size: 12px;
-        padding: 5px 10px 5px 14px;
-    }
-    
     .navbar {
-        padding: 12px 0;
+        padding: 0;
     }
 }
 
 /* Hero Section */
 .hero {
     position: relative;
-    min-height: 88vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     overflow: hidden;
+    background: linear-gradient(135deg, #1e4a7a 0%, #2d5c91 50%, #3a6ba8 100%);
 }
 
-.hero-background { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
-.hero-background img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.hero-background { 
+    position: absolute; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    z-index: 1; 
+}
+.hero-background img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    object-position: center; 
+}
+
+/* Floating Elements Container */
+ .hero-floating-elements {
+     position: absolute;
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     z-index: 4; /* above overlay (3) but below text (later DOM at 4) */
+     pointer-events: none;
+ }
+
+.floating-element {
+    position: absolute;
+    animation-duration: 3s;
+    animation-timing-function: ease-out;
+    animation-fill-mode: both;
+}
+
+.floating-element img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 25px rgba(0, 0, 0, 0.2));
+    transition: transform 0.3s ease;
+}
+
+.floating-element:hover img {
+    transform: scale(1.1);
+}
+
+/* Right-side composition (desktop) to match reference */
+.floating-truck {
+    bottom: 6%;
+    right: 2.5%;
+    width: 280px;
+    height: 170px;
+    animation-name: floatInRight;
+    animation-delay: 1s;
+}
+
+.floating-person {
+    top: 32%;
+    right: 20%;
+    width: 420px;
+    height: 600px;
+    animation-name: floatInBottom;
+    animation-delay: 1.5s;
+}
+
+.floating-airplane {
+    top: 14%;
+    right: 10%;
+    width: 360px;
+    height: 210px;
+    animation-name: floatInTop;
+    animation-delay: 2s;
+}
+
+/* Floating Animations */
+@keyframes floatInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-100px) translateY(30px) rotate(-10deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) rotate(0);
+    }
+}
+
+@keyframes floatInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(100px) translateY(-30px) rotate(10deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) rotate(0);
+    }
+}
+
+@keyframes floatInBottom {
+    0% {
+        opacity: 0;
+        transform: translateY(100px) scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floatInTop {
+    0% {
+        opacity: 0;
+        transform: translateY(-100px) rotate(15deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+/* Continuous floating animation - more subtle */
+.floating-element.loaded {
+    animation: continuousFloat 8s ease-in-out infinite;
+}
+
+@keyframes continuousFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
 
 /* readability overlay from left to right */
 .hero::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(7,51,93,0.80) 0%, rgba(7,51,93,0.45) 40%, rgba(7,51,93,0.00) 70%);
-    z-index: 1; /* overlay above image for readability */
+    /* Stronger blue shade on the text side (left), smoothly fading to clear */
+    background: linear-gradient(90deg, rgba(11,55,96,0.96) 0%, rgba(11,55,96,0.90) 20%, rgba(11,55,96,0.75) 38%, rgba(11,55,96,0.45) 55%, rgba(11,55,96,0.16) 70%, rgba(11,55,96,0.0) 82%);
+    z-index: 3;
+    pointer-events: none;
 }
 
-.hero-content { position: relative; z-index: 2; width: 100%; }
+.hero-content { 
+    position: relative; 
+    z-index: 4; 
+    width: 100%; 
+}
 
 /* Ensure text sits left */
 .hero-text {
-    max-width: 720px;
+    max-width: 600px;
     color: white;
     text-align: left;
     padding: 80px 0 60px;
     margin-left: 0;
+    animation: fadeInUp 1s ease-out;
 }
 
-/* shift hero content slightly left inside container */
-.hero .container { padding-left: 10px; }
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* shift hero content to the left side inside container */
+.hero .container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding-left: 40px; /* tighter to the left edge */
+    display: flex;
+    justify-content: flex-start;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 720px; /* let headings grow on desktop */
+}
 
 .hero-badge {
     background: rgba(249, 115, 22, 0.95);
@@ -319,9 +533,28 @@ body {
     margin-bottom: 20px;
 }
 
-.hero h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.15; margin-bottom: 18px; }
+.hero h1 { font-size: 4.2rem; font-weight: 800; line-height: 1.1; margin-bottom: 18px; }
 
-.hero p { font-size: 1.08rem; margin-bottom: 28px; opacity: 0.98; line-height: 1.7; }
+/* Typewriter effect caret */
+.typewriter { position: relative; }
+.typewriter::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 1.1em;
+    background: rgba(255,255,255,0.9);
+    animation: caretBlink 1s step-end infinite;
+}
+
+@keyframes caretBlink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.hero p { font-size: 1.12rem; margin-bottom: 28px; opacity: 0.98; line-height: 1.8; }
 
 .hero-cta {
     background: #f97316;
@@ -709,17 +942,17 @@ body {
     .nav-content.active { 
         display: flex !important; 
         position: fixed; 
-        top: 90px; 
-        left: 20px; 
-        right: 20px; 
+        top: 96px; 
+        left: 16px; 
+        right: 16px; 
         background: #ffffff; 
         border: 1px solid #eef0f3; 
         flex-direction: column; 
         gap: 16px; 
         padding: 20px; 
         z-index: 1001; 
-        border-radius: 16px; 
-        box-shadow: 0 8px 32px rgba(13, 38, 76, 0.15); 
+        border-radius: 20px; 
+        box-shadow: 0 12px 36px rgba(13, 38, 76, 0.18); 
     }
     
     .nav-content.active .nav-menu { 
@@ -760,9 +993,50 @@ body {
 
     .header-contact { flex-direction: column; gap: 6px; align-items: flex-start; }
 
-    .hero { min-height: 70vh; }
+    .hero { min-height: calc(100vh + 120px); }
     .hero h1 { font-size: 2.3rem; }
     .hero p { font-size: 1rem; }
+    
+    /* Adjust hero layout for mobile */
+    .hero .container {
+        padding-left: 20px;
+    }
+    
+    .hero-content {
+        max-width: 100%;
+    }
+    
+    .hero-text {
+        max-width: 100%;
+        padding: 60px 0 120px; /* more bottom space so CTA doesn't overlap person */
+        position: relative;
+        z-index: 5; /* ensure text and button stay above images */
+    }
+    
+    /* Adjust floating elements for mobile */
+    .floating-truck {
+        bottom: 5%;
+        right: 2%;
+        width: 120px;
+        height: 80px;
+    }
+    
+    .floating-person {
+        left: calc(50% - 90px);
+        right: auto;
+        bottom: 0;
+        top: auto;
+        width: 180px;
+        height: 260px;
+        z-index: 4;
+    }
+    
+    .floating-airplane {
+        top: 12%;
+        right: 5%;
+        width: 140px;
+        height: 85px;
+    }
 
     .section-header h2 { font-size: 2rem; }
 
@@ -796,6 +1070,43 @@ body {
     .logistics-stats { grid-template-columns: 1fr; }
     .stat-number { font-size: 2rem; }
     .cta-content h2 { font-size: 1.5rem; }
+    
+    /* Further adjust hero layout for small mobile */
+    .hero .container {
+        padding-left: 15px;
+    }
+    
+    .hero-text {
+        padding: 56px 0 140px; /* more bottom room for person */
+        position: relative;
+        z-index: 5;
+    }
+    
+    /* Further adjust floating elements for small mobile */
+    .floating-truck {
+        bottom: 2.5%;
+        right: 2%;
+        width: 120px;
+        height: 80px;
+    }
+    
+    .floating-person {
+        left: 50%;
+        transform: translateX(-50%);
+        right: auto;
+        bottom: 10px;
+        top: auto;
+        width: 230px;
+        height: 335px;
+        z-index: 4;
+    }
+    
+    .floating-airplane {
+        top: 10%;
+        right: 3%;
+        width: 110px;
+        height: 65px;
+    }
 }
 
 /* Desktop wider cards: show 2 per view */
@@ -977,5 +1288,15 @@ body {
   .navbar .dropdown.open .dropdown-menu{display:block;position:static;border:0;box-shadow:none;padding:6px 0;}
 }
 
-/* Keep navbar visible while scrolling */
-.header{position:sticky;top:0;z-index:999;background:transparent;}
+@media (min-width: 1200px) {
+    /* Desktop refinements matching reference look */
+    .hero .container { padding-left: 96px; }
+    .hero-content { max-width: 760px; margin-left: 0; }
+    .hero h1 { font-size: 4.6rem; line-height: 1.05; }
+    .hero p { font-size: 1.15rem; }
+
+    /* Right cluster sizes/positions */
+    .floating-person { top: 30%; right: 18%; width: 460px; height: 650px; }
+    .floating-airplane { top: 12%; right: 12%; width: 420px; height: 240px; }
+    .floating-truck { bottom: 3%; right: 3%; width: 340px; height: 205px; }
+}

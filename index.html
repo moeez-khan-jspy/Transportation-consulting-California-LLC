@@ -10,6 +10,34 @@
 <body>
   <!-- Header (same as landing) -->
   <header class="header">
+    <!-- Top contact strip -->
+    <div class="top-strip">
+      <div class="container top-strip-content">
+        <div class="top-logo">
+          <img src="logo.webp" alt="Northern Start Logistics Inc" />
+        </div>
+        <div class="top-contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Call Us</div>
+              <a class="contact-value" href="tel:+18886716332">+1 (888) 671-6332</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-label">Send Message</div>
+              <a class="contact-value" href="mailto:winston@northernstartlogistics.com">winston@northernstartlogistics.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="top-cta">
+          <a href="agreement.html" class="top-cta-button">Send Agreement <span>→</span></a>
+        </div>
+      </div>
+    </div>
+
     <nav class="navbar">
       <div class="container">
         <div class="nav-brand">
@@ -32,7 +60,7 @@
           </ul>
           <div class="nav-separator" aria-hidden="true"></div>
           <a href="agreement.html" class="cta-button">Send Agreement <span>→</span></a>
-      </div>
+        </div>
         <button class="mobile-menu-toggle" id="mobileToggle">
           <span></span><span></span><span></span>
         </button>
@@ -43,13 +71,27 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-background">
-            <img src="hero.png" alt="Hero Background">
+            <img src="ship-kela.jpg" alt="Cargo Ship Background">
         </div>
+        
+        <!-- Floating Elements -->
+        <div class="hero-floating-elements">
+            <div class="floating-element floating-truck">
+                <img src="truck-kela.png" alt="Delivery Truck">
+            </div>
+            <div class="floating-element floating-person">
+                <img src="banda-kela.png" alt="Delivery Person">
+            </div>
+            <div class="floating-element floating-airplane">
+                <img src="Aeroplane-kela.png" alt="Cargo Airplane">
+            </div>
+        </div>
+        
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text">
                     <span class="hero-badge">Northern Start Logistics Inc</span>
-                    <h1>Secure Steady Freight with Guaranteed Lanes</h1>
+                    <h1 class="typewriter" id="heroTitle">Secure Steady Freight with Guaranteed Lanes</h1>
                     <p>Tired of chasing loads? Reserve your dedicated lane with Northern Start Logistics Inc and enjoy consistent weekly routes, reliable income, and full support — plus get your reservation fee refunded after your first delivery. It's time to run smart, not hard.</p>
                     <button class="hero-cta">Get In Touch <span>→</span></button>
                 </div>

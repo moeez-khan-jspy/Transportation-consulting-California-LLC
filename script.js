@@ -17,6 +17,13 @@
         navMenu.classList.toggle('active');
         navContent.classList.toggle('active');
         mobileToggle.classList.toggle('active');
+        
+        // Auto-open Services dropdown when mobile panel opens
+        const servicesDropdown = navMenu.querySelector('.dropdown');
+        if (servicesDropdown) {
+          if (navContent.classList.contains('active')) servicesDropdown.classList.add('open');
+          else servicesDropdown.classList.remove('open');
+        }
       });
 
       // Add touch event listener for mobile
@@ -27,6 +34,12 @@
         navMenu.classList.toggle('active');
         navContent.classList.toggle('active');
         mobileToggle.classList.toggle('active');
+        
+        const servicesDropdown = navMenu.querySelector('.dropdown');
+        if (servicesDropdown) {
+          if (navContent.classList.contains('active')) servicesDropdown.classList.add('open');
+          else servicesDropdown.classList.remove('open');
+        }
       });
     }
   });
@@ -44,6 +57,12 @@
       navMenu.classList.toggle('active');
       navContent.classList.toggle('active');
       mobileToggle.classList.toggle('active');
+      
+      const servicesDropdown = navMenu.querySelector('.dropdown');
+      if (servicesDropdown) {
+        if (navContent.classList.contains('active')) servicesDropdown.classList.add('open');
+        else servicesDropdown.classList.remove('open');
+      }
     });
   }
 
@@ -53,11 +72,16 @@
     const navMenu = document.getElementById('navMenu');
     const navContent = document.getElementById('navContent');
     
-    // Close mobile menu when clicking on navigation links
-    if (e.target.tagName === 'A' && navContent && navContent.classList.contains('active')) {
+    // Close mobile menu when clicking on navigation links,
+    // but DO NOT close if the click is on a dropdown toggle (so submenu stays open)
+    const isLink = e.target.tagName === 'A';
+    const isDropdownToggle = e.target.closest && !!e.target.closest('.dropdown-toggle');
+    if (isLink && !isDropdownToggle && navContent && navContent.classList.contains('active')) {
       navContent.classList.remove('active');
       if (navMenu) navMenu.classList.remove('active');
       if (mobileToggle) mobileToggle.classList.remove('active');
+      const servicesDropdown = navMenu ? navMenu.querySelector('.dropdown') : null;
+      if (servicesDropdown) servicesDropdown.classList.remove('open');
     }
     
     // Close mobile menu when clicking outside
@@ -66,6 +90,8 @@
         navContent.classList.remove('active');
         if (navMenu) navMenu.classList.remove('active');
         if (mobileToggle) mobileToggle.classList.remove('active');
+        const servicesDropdown = navMenu ? navMenu.querySelector('.dropdown') : null;
+        if (servicesDropdown) servicesDropdown.classList.remove('open');
       }
     }
   });
@@ -85,10 +111,14 @@
     });
   });
 
-  // Dropdown open on tap (mobile)
+  // Dropdown open (desktop or when mobile panel is not active).
+  // When the mobile panel is open, a separate handler manages toggling to avoid double toggles.
   const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
   dropdownToggles.forEach((toggle) => {
     toggle.addEventListener('click', (e) => {
+      const navContent = document.getElementById('navContent');
+      const mobilePanelOpen = !!(navContent && navContent.classList.contains('active'));
+      if (mobilePanelOpen) return; // let mobile-specific handler toggle once
       e.preventDefault();
       const parent = toggle.closest('.dropdown');
       if (parent) parent.classList.toggle('open');
@@ -285,13 +315,22 @@
       navContent.classList.toggle('active');
       navMenu.classList.toggle('active');
       toggle.classList.toggle('active');
+      const servicesDropdown = navMenu.querySelector('.dropdown');
+      if (servicesDropdown) {
+        if (navContent.classList.contains('active')) servicesDropdown.classList.add('open');
+        else servicesDropdown.classList.remove('open');
+      }
     });
     // Close menu when any link is clicked (works for hashes and normal links)
     navMenu.querySelectorAll('a').forEach(function(a){
-      a.addEventListener('click', function(){
+      a.addEventListener('click', function(e){
+        // keep menu open if the link is the Services dropdown toggle
+        if (a.classList.contains('dropdown-toggle')) return;
         navContent.classList.remove('active');
         navMenu.classList.remove('active');
         toggle.classList.remove('active');
+        const servicesDropdown = navMenu.querySelector('.dropdown');
+        if (servicesDropdown) servicesDropdown.classList.remove('open');
       });
     });
     // Toggle Services dropdown on tap
@@ -302,6 +341,7 @@
         // Only prevent default/toggle when mobile menu is open
         if(navContent.classList.contains('active')){
           e.preventDefault();
+          e.stopPropagation();
           serviceDropdown.classList.toggle('open');
         }
       });
@@ -338,4 +378,174 @@
 // Flag page loaded
 window.addEventListener('load', () => {
   document.body.classList.add('loaded');
+  
+  // Prevent immediate continuous floating animation on page load
+  let hasUserInteracted = false;
+  let continuousAnimationStarted = false;
+  
+  // Track user interaction
+  const trackInteraction = () => {
+    hasUserInteracted = true;
+  };
+  
+  ['scroll', 'mousemove', 'click', 'touchstart'].forEach(event => {
+    document.addEventListener(event, trackInteraction, { once: true });
+  });
+  
+  // Add continuous floating animation only after user interaction or significant delay
+  const startContinuousAnimation = () => {
+    if (continuousAnimationStarted) return;
+    continuousAnimationStarted = true;
+    
+    const floatingElements = document.querySelectorAll('.floating-element');
+    floatingElements.forEach((element, index) => {
+      setTimeout(() => {
+        element.classList.add('loaded');
+        // Stagger the continuous animation start
+        element.style.animationDelay = `${index * 0.5}s`;
+      }, index * 300);
+    });
+  };
+  
+  // Start animation either after user interaction + delay or after long delay
+  setTimeout(() => {
+    if (hasUserInteracted) {
+      setTimeout(startContinuousAnimation, 3000); // 3 seconds after interaction
+    } else {
+      setTimeout(startContinuousAnimation, 8000); // 8 seconds if no interaction
+    }
+  }, 4000); // Wait for initial animations to complete
 });
+
+// ------------------------------
+// Hero floating elements interactive effects
+// ------------------------------
+(function() {
+  const floatingElements = document.querySelectorAll('.floating-element');
+  
+  floatingElements.forEach(element => {
+    // Add subtle parallax effect on mouse move
+    element.addEventListener('mouseenter', () => {
+      element.style.animationPlayState = 'paused';
+      element.style.transform = 'translateY(-10px) scale(1.05)';
+    });
+    
+    element.addEventListener('mouseleave', () => {
+      element.style.animationPlayState = 'running';
+      element.style.transform = '';
+    });
+  });
+
+  // Parallax effect on hero section
+  const hero = document.querySelector('.hero');
+  const heroFloatingElements = document.querySelector('.hero-floating-elements');
+  
+  if (hero && heroFloatingElements) {
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const parallaxSpeed = 0.3;
+      
+      if (scrolled < hero.offsetHeight) {
+        heroFloatingElements.style.transform = `translateY(${scrolled * parallaxSpeed}px)`;
+      }
+    });
+  }
+})();
+
+(function(){
+  // Typewriter effect for hero title (runs on every load and types fast)
+  const runTypewriter = () => {
+    const title = document.getElementById('heroTitle');
+    if (!title) return;
+
+    const fullText = (title.getAttribute('data-full') || title.textContent).trim();
+    const typingSpeedMs = 20; // slower than before, still faster than section headings
+
+    title.setAttribute('aria-label', fullText);
+    title.setAttribute('data-full', fullText);
+    title.textContent = '';
+
+    let index = 0;
+    const typeNext = () => {
+      if (index <= fullText.length) {
+        title.textContent = fullText.slice(0, index);
+        index += 1;
+        setTimeout(typeNext, typingSpeedMs);
+      }
+    };
+
+    // Start immediately after paint
+    requestAnimationFrame(() => setTimeout(typeNext, 120));
+  };
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    runTypewriter();
+  } else {
+    document.addEventListener('DOMContentLoaded', runTypewriter);
+  }
+})();
+
+(function(){
+  // Typewriter-on-scroll for selected landing page headings
+  // Slightly slower than hero typing speed
+  const TARGET_HEADINGS = [
+    'What Is a Dedicated Lane?',
+    'Why We Charge a $435 Reservation Fee?',
+    "Good News: It's Fully Refundable",
+    'Global Servicing Around the World',
+    'Reliable Logistics. Real Results.'
+  ];
+
+  const normalize = (s) => (s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+
+  const targetSet = new Set(TARGET_HEADINGS.map(normalize));
+
+  const init = () => {
+    const allHeadings = Array.from(document.querySelectorAll('h2, h3'))
+      .filter((el) => el.id !== 'heroTitle');
+
+    const candidates = allHeadings.filter((el) => targetSet.has(normalize(el.textContent)));
+    if (!candidates.length) return;
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        if (el.dataset.typed === '1') { obs.unobserve(el); return; }
+
+        const fullText = (el.getAttribute('data-full') || el.textContent || '').trim();
+        const typingSpeedMs = 28; // slightly slower than hero
+
+        el.setAttribute('aria-label', fullText);
+        el.setAttribute('data-full', fullText);
+        el.textContent = '';
+
+        let index = 0;
+        const typeNext = () => {
+          if (index <= fullText.length) {
+            el.textContent = fullText.slice(0, index);
+            index += 1;
+            setTimeout(typeNext, typingSpeedMs);
+          } else {
+            el.dataset.typed = '1';
+            obs.unobserve(el);
+          }
+        };
+
+        // small delay for a smoother start
+        setTimeout(typeNext, 150);
+      });
+    }, { threshold: 0.6, rootMargin: '0px 0px -10% 0px' });
+
+    candidates.forEach((el) => observer.observe(el));
+  };
+
+  if (document.readyState === 'complete' || document.readyState === 'interactive') {
+    init();
+  } else {
+    document.addEventListener('DOMContentLoaded', init);
+  }
+})();
