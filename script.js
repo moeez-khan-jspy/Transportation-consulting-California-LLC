@@ -507,7 +507,11 @@ window.addEventListener('load', () => {
     const allHeadings = Array.from(document.querySelectorAll('h2, h3'))
       .filter((el) => el.id !== 'heroTitle');
 
-    const candidates = allHeadings.filter((el) => targetSet.has(normalize(el.textContent)));
+    // Also include the services main heading by id
+    const servicesHeading = document.getElementById('servicesHeading');
+    if (servicesHeading) allHeadings.push(servicesHeading);
+
+    const candidates = allHeadings.filter((el) => el.id === 'servicesHeading' || targetSet.has(normalize(el.textContent)));
     if (!candidates.length) return;
 
     const observer = new IntersectionObserver((entries, obs) => {
@@ -517,7 +521,7 @@ window.addEventListener('load', () => {
         if (el.dataset.typed === '1') { obs.unobserve(el); return; }
 
         const fullText = (el.getAttribute('data-full') || el.textContent || '').trim();
-        const typingSpeedMs = 28; // slightly slower than hero
+        const typingSpeedMs = el.id === 'servicesHeading' ? 24 : 28; // services: slight tweak faster than other sections
 
         el.setAttribute('aria-label', fullText);
         el.setAttribute('data-full', fullText);
@@ -535,7 +539,6 @@ window.addEventListener('load', () => {
           }
         };
 
-        // small delay for a smoother start
         setTimeout(typeNext, 150);
       });
     }, { threshold: 0.6, rootMargin: '0px 0px -10% 0px' });
