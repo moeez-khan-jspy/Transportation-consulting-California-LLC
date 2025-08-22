@@ -545,3 +545,92 @@ window.addEventListener('load', () => {
 
   headings.forEach(h=>io.observe(h));
 })();
+
+// ------------------------------
+// Anti-copy & basic content protection (deterrent only)
+// ------------------------------
+(function(){
+  if (window.__antiCopyBound) return; // avoid double-binding
+  window.__antiCopyBound = true;
+
+  function isEditable(target){
+    if(!target) return false;
+    const tag = (target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return true;
+    if (target.isContentEditable) return true;
+    // allow inside editable ancestors
+    let node = target;
+    while (node) {
+      if (node.isContentEditable) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  // Add a class to body to enable CSS-based selection/drag disable
+  function applyNoCopyClass(){
+    document.documentElement.classList.add('no-copy-root');
+    document.body && document.body.classList.add('no-copy');
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyNoCopyClass, { once: true });
+  } else {
+    applyNoCopyClass();
+  }
+
+  // Disable context menu (right click) outside editable fields
+  document.addEventListener('contextmenu', function(e){
+    if (!isEditable(e.target)) {
+      e.preventDefault();
+    }
+  });
+
+  // Block common copy shortcuts outside editable fields
+  document.addEventListener('keydown', function(e){
+    const key = e.key.toLowerCase();
+    const ctrlOrMeta = e.ctrlKey || e.metaKey;
+    const isDevtools = ctrlOrMeta && (key === 'i' || key === 'j' || key === 'u');
+    const isCopyOps = ctrlOrMeta && (key === 'c' || key === 'x' || key === 's' || key === 'p');
+    const isSelectAll = ctrlOrMeta && key === 'a';
+
+    if (!isEditable(e.target)) {
+      if (isCopyOps || isSelectAll) {
+        e.preventDefault();
+      }
+      // prevent saving/printing shortcuts as a deterrent
+      if (key === 's' && ctrlOrMeta) {
+        e.preventDefault();
+      }
+      if (key === 'p' && ctrlOrMeta) {
+        e.preventDefault();
+      }
+    }
+
+    // mild deterrent for opening devtools / view-source
+    if (isDevtools) {
+      // no-op preventDefault to avoid breaking legitimate power users too much
+      // e.preventDefault();
+    }
+  }, true);
+
+  // Disable selection/drag outside editable fields
+  document.addEventListener('selectstart', function(e){
+    if (!isEditable(e.target)) e.preventDefault();
+  });
+  document.addEventListener('dragstart', function(e){
+    if (!isEditable(e.target)) e.preventDefault();
+  });
+
+  // Watermark in DevTools console
+  try {
+    const msg = [
+      '%cNorthern Start Logistics Inc',
+      'font-weight:700;font-size:14px;color:#0b3760;',
+      '\nContent is protected by terms of use. Please contact us for licensing.'
+    ];
+    // Split styling and message to keep it simple across browsers
+    console.log(msg[0], msg[1]);
+    console.log(msg[2]);
+  } catch(_){}
+})();

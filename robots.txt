@@ -1,0 +1,10 @@
+User-agent: ia_archiver
+Disallow: /
+
+User-agent: *
+Disallow:
+Allow: /
+
+# Prevent image indexing snippets (optional)
+User-agent: Googlebot-Image
+Disallow: /assets/images/private/ 
