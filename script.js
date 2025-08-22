@@ -160,7 +160,7 @@
         counters.forEach((counter) => {
           const raw = counter.textContent || '';
           const target = parseInt(raw.replace(/[^\d]/g, ''), 10);
-          const suffix = raw.replace(/[\d\+]/g, '');
+          const suffix = raw.replace(/[\d]/g, ''); // keep + and units like K/M
           let current = 0;
           const increment = Math.max(1, Math.ceil(target / 100));
           const timer = setInterval(() => {
@@ -243,6 +243,40 @@
     current = current === testimonials.length - 1 ? 0 : current + 1;
     updateTestimonial();
   }, 5000);
+})();
+
+// Testimonials carousel logic (next/prev + auto-advance)
+(function(){
+  const carousel = document.getElementById('testimonialCarousel');
+  if(!carousel) return;
+  const slides = Array.from(carousel.querySelectorAll('.testimonial-card'));
+  const prev = document.getElementById('prevBtn');
+  const next = document.getElementById('nextBtn');
+  let index = 0;
+  let timer;
+
+  function show(i){
+    slides.forEach(s=>s.classList.remove('active'));
+    slides[i].classList.add('active');
+  }
+
+  function go(delta){
+    index = (index + delta + slides.length) % slides.length;
+    show(index);
+    restart();
+  }
+
+  function restart(){
+    if(timer) clearInterval(timer);
+    timer = setInterval(()=>go(1), 10000); // 10s
+  }
+
+  if(prev) prev.addEventListener('click', ()=>go(-1));
+  if(next) next.addEventListener('click', ()=>go(1));
+
+  // init
+  show(index);
+  restart();
 })();
 
 // ------------------------------
@@ -361,7 +395,7 @@
       el.dataset.counted = '1';
       const raw = el.textContent || '';
       const target = parseInt(raw.replace(/[^\d]/g, ''), 10);
-      const suffix = raw.replace(/[\d\+]/g, '');
+      const suffix = raw.replace(/[\d]/g, ''); // keep + and units
       let current = 0;
       const inc = Math.max(1, Math.ceil(target/100));
       const timer = setInterval(()=>{
@@ -452,103 +486,27 @@ window.addEventListener('load', () => {
   }
 })();
 
+// ------------------------------
+// Fade-in effect for headings (replaces typewriter)
+// ------------------------------
 (function(){
-  // Typewriter effect for hero title (runs on every load and types fast)
-  const runTypewriter = () => {
-    const title = document.getElementById('heroTitle');
-    if (!title) return;
+  const headings = [
+    document.getElementById('heroTitle'),
+    document.getElementById('servicesHeading'),
+    ...Array.from(document.querySelectorAll('h2.fade-on-view'))
+  ].filter(Boolean);
 
-    const fullText = (title.getAttribute('data-full') || title.textContent).trim();
-    const typingSpeedMs = 20; // slower than before, still faster than section headings
+  if(!headings.length) return;
 
-    title.setAttribute('aria-label', fullText);
-    title.setAttribute('data-full', fullText);
-    title.textContent = '';
+  headings.forEach(h => h.classList.add('fade-in-start'));
 
-    let index = 0;
-    const typeNext = () => {
-      if (index <= fullText.length) {
-        title.textContent = fullText.slice(0, index);
-        index += 1;
-        setTimeout(typeNext, typingSpeedMs);
-      }
-    };
+  const io = new IntersectionObserver((entries, obs)=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting) return;
+      entry.target.classList.add('fade-in-visible');
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.6, rootMargin: '0px 0px -10% 0px' });
 
-    // Start immediately after paint
-    requestAnimationFrame(() => setTimeout(typeNext, 120));
-  };
-
-  if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    runTypewriter();
-  } else {
-    document.addEventListener('DOMContentLoaded', runTypewriter);
-  }
-})();
-
-(function(){
-  // Typewriter-on-scroll for selected landing page headings
-  // Slightly slower than hero typing speed
-  const TARGET_HEADINGS = [
-    'What Is a Dedicated Lane?',
-    'Why We Charge a $435 Reservation Fee?',
-    "Good News: It's Fully Refundable",
-    'Global Servicing Around the World',
-    'Reliable Logistics. Real Results.'
-  ];
-
-  const normalize = (s) => (s || '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-
-  const targetSet = new Set(TARGET_HEADINGS.map(normalize));
-
-  const init = () => {
-    const allHeadings = Array.from(document.querySelectorAll('h2, h3'))
-      .filter((el) => el.id !== 'heroTitle');
-
-    // Also include the services main heading by id
-    const servicesHeading = document.getElementById('servicesHeading');
-    if (servicesHeading) allHeadings.push(servicesHeading);
-
-    const candidates = allHeadings.filter((el) => el.id === 'servicesHeading' || targetSet.has(normalize(el.textContent)));
-    if (!candidates.length) return;
-
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        if (el.dataset.typed === '1') { obs.unobserve(el); return; }
-
-        const fullText = (el.getAttribute('data-full') || el.textContent || '').trim();
-        const typingSpeedMs = el.id === 'servicesHeading' ? 24 : 28; // services: slight tweak faster than other sections
-
-        el.setAttribute('aria-label', fullText);
-        el.setAttribute('data-full', fullText);
-        el.textContent = '';
-
-        let index = 0;
-        const typeNext = () => {
-          if (index <= fullText.length) {
-            el.textContent = fullText.slice(0, index);
-            index += 1;
-            setTimeout(typeNext, typingSpeedMs);
-          } else {
-            el.dataset.typed = '1';
-            obs.unobserve(el);
-          }
-        };
-
-        setTimeout(typeNext, 150);
-      });
-    }, { threshold: 0.6, rootMargin: '0px 0px -10% 0px' });
-
-    candidates.forEach((el) => observer.observe(el));
-  };
-
-  if (document.readyState === 'complete' || document.readyState === 'interactive') {
-    init();
-  } else {
-    document.addEventListener('DOMContentLoaded', init);
-  }
+  headings.forEach(h=>io.observe(h));
 })();

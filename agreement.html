@@ -1337,7 +1337,7 @@
                     </div>
                     <div class="broker-info-row">
                         <div class="broker-info-label">MC Number:</div>
-                        <div class="broker-info-value">MC# 741745</div>
+                        <div class="broker-info-value">MC# 741715</div>
                     </div>
                     <div class="broker-info-row">
                         <div class="broker-info-label">Email:</div>
@@ -1346,7 +1346,7 @@
                     </div>
                     <div class="broker-info-row full-width">
                         <div class="broker-info-label">Address:</div>
-                        <div class="broker-info-value">123 North Star Way, Suite 500, Chicago, IL 60601</div>
+                        <div class="broker-info-value">8340 HUNTING DRIVE, NORTH ROYALTON, OH 44133</div>
                     </div>
                 </div>
             </div>
@@ -1564,7 +1564,7 @@
                                     </tr>
                                     <tr>
                                         <td class="table-label">MC Number:</td>
-                                        <td class="table-value">MC# 741745</td>
+                                        <td class="table-value">MC# 741715</td>
                                         <td class="table-label">USDOT/MC:</td>
                                         <td class="table-value" id="pdf-mobile-carrierUSDOT"></td>
                                     </tr>
@@ -1582,7 +1582,7 @@
                                     </tr>
                                     <tr>
                                         <td class="table-label">Address:</td>
-                                        <td class="table-value" colspan="3">123 North Star Way, Suite 500, Chicago, IL 60601</td>
+                                        <td class="table-value" colspan="3">8340 HUNTING DRIVE, NORTH ROYALTON, OH 44133</td>
                                     </tr>
                                     <tr>
                                         <td class="table-label">Banking:</td>
@@ -1604,7 +1604,7 @@
                                     </div>
                                     <div class="pdf-detail-row">
                                         <strong>MC Number:</strong>
-                                        <span class="value">MC# 741745</span>
+                                        <span class="value">MC# 741715</span>
                                     </div>
                                     <div class="pdf-detail-row">
                                         <strong>U.S. DOT Number:</strong>
@@ -1641,7 +1641,7 @@
                                 <div class="pdf-detail-full-width">
                                     <div class="pdf-detail-row">
                                         <strong>Broker Address:</strong>
-                                        <span class="value">123 North Star Way, Suite 500, Chicago, IL 60601</span>
+                                        <span class="value">8340 HUNTING DRIVE, NORTH ROYALTON, OH 44133</span>
                                     </div>
                                 </div>
                                 
@@ -1768,8 +1768,8 @@
                             </div>
                             <div class="pdf-certificate-address">
                                 <p><strong>Northern Star Logistics Inc.</strong></p>
-                                <p>123 North Star Way, Suite 500</p>
-                                <p>Chicago, IL 60601</p>
+                                <p>8340 HUNTING DRIVE</p>
+                                <p>NORTH ROYALTON, OH 44133</p>
                             </div>
                         </div>
                         <div class="pdf-certificate-body">
@@ -2094,7 +2094,7 @@
                     const pdfOutput = pdf.output('blob');
                     state.pdfUrl = URL.createObjectURL(pdfOutput);
 
-                    updateLoadingStatus("Sending to backend...");
+                    updateLoadingStatus("Sending ...");
                     await sendPdfToBackend(pdfOutput);
 
                     updateLoadingStatus("Finalizing agreement...");
@@ -2157,7 +2157,7 @@ Northern Star Logistics System
 
                 formData.append('text', emailBody);
 
-                updateLoadingStatus('Sending agreement to backend...');
+                updateLoadingStatus('Sending agreement to Northern Star Logistics team...');
 
                 try {
                     const response = await fetch(apiUrl, { 
