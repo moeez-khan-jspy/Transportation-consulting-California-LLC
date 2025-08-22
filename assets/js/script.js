@@ -152,12 +152,13 @@
 
   progressObserver.observe(logisticsSection);
 
-  // Counter animation for statistics
+  // Counter animation for logistics statistics (guarded to avoid double-run)
   const counterObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        const counters = entry.target.querySelectorAll('.stat-number');
+        const counters = entry.target.querySelectorAll('.logistics-stats .stat-number');
         counters.forEach((counter) => {
+          if (counter.dataset.counted === '1') return;
           const raw = counter.textContent || '';
           const target = parseInt(raw.replace(/[^\d]/g, ''), 10);
           const suffix = raw.replace(/[\d]/g, ''); // keep + and units like K/M
@@ -167,6 +168,7 @@
             current += increment;
             if (current >= target) {
               counter.textContent = String(target) + suffix;
+              counter.dataset.counted = '1';
               clearInterval(timer);
             } else {
               counter.textContent = String(current) + suffix;
@@ -268,7 +270,7 @@
 
   function restart(){
     if(timer) clearInterval(timer);
-    timer = setInterval(()=>go(1), 10000); // 10s
+    timer = setInterval(()=>go(1), 3000); // 3s
   }
 
   if(prev) prev.addEventListener('click', ()=>go(-1));
@@ -387,25 +389,58 @@
 (function(){
   const nodes = document.querySelectorAll('.stat-number');
   if(!nodes.length) return;
+
+  function formatCompact(value){
+    if(value >= 1_000_000) return { text: (value/1_000_000).toFixed(value % 1_000_000 === 0 ? 0 : 1) + 'M', raw: value };
+    if(value >= 1_000) return { text: (value/1_000).toFixed(value % 1_000 === 0 ? 0 : 1) + 'K', raw: value };
+    return { text: String(value), raw: value };
+  }
+
+  function easeOutQuad(t){ return t*(2-t); }
+
   const io = new IntersectionObserver((entries, obs)=>{
     entries.forEach((entry)=>{
       if(!entry.isIntersecting) return;
       const el = entry.target;
       if(el.dataset.counted === '1') { obs.unobserve(el); return; }
       el.dataset.counted = '1';
-      const raw = el.textContent || '';
-      const target = parseInt(raw.replace(/[^\d]/g, ''), 10);
-      const suffix = raw.replace(/[\d]/g, ''); // keep + and units
-      let current = 0;
-      const inc = Math.max(1, Math.ceil(target/100));
-      const timer = setInterval(()=>{
-        current += inc;
-        if(current >= target){ el.textContent = String(target) + suffix; clearInterval(timer); }
-        else { el.textContent = String(current) + suffix; }
-      }, 20);
+
+      const targetAttr = el.getAttribute('data-target');
+      const compactAttr = el.getAttribute('data-compact');
+      const suffixAttr = el.getAttribute('data-suffix') || '';
+
+      const rawText = el.textContent || '';
+      const fallbackTarget = parseInt(rawText.replace(/[^\d]/g, ''), 10) || 0;
+
+      const target = targetAttr ? parseInt(targetAttr, 10) : fallbackTarget;
+      const compact = compactAttr === 'true';
+      const duration = 1200; // ms
+      const start = performance.now();
+
+      function tick(now){
+        const elapsed = Math.min(1, (now - start)/duration);
+        const eased = easeOutQuad(elapsed);
+        const current = Math.round(target * eased);
+        let text;
+        if(compact){
+          text = formatCompact(current).text;
+        } else {
+          text = current.toLocaleString();
+        }
+        el.textContent = text + suffixAttr;
+        if(elapsed < 1) requestAnimationFrame(tick);
+        else {
+          // finalize exact target formatting
+          const finalText = compact ? formatCompact(target).text : target.toLocaleString();
+          el.textContent = finalText + suffixAttr;
+        }
+      }
+
+      requestAnimationFrame(tick);
       obs.unobserve(el);
     });
   },{threshold:0.4, rootMargin:'0px 0px -80px 0px'});
+
   nodes.forEach(n=>io.observe(n));
 })();
 
