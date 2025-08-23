@@ -398,48 +398,64 @@
 
   function easeOutQuad(t){ return t*(2-t); }
 
-  const io = new IntersectionObserver((entries, obs)=>{
-    entries.forEach((entry)=>{
-      if(!entry.isIntersecting) return;
-      const el = entry.target;
-      if(el.dataset.counted === '1') { obs.unobserve(el); return; }
-      el.dataset.counted = '1';
+  function animate(el){
+    const targetAttr = el.getAttribute('data-target');
+    const compactAttr = el.getAttribute('data-compact');
+    const suffixAttr = el.getAttribute('data-suffix') || '';
 
-      const targetAttr = el.getAttribute('data-target');
-      const compactAttr = el.getAttribute('data-compact');
-      const suffixAttr = el.getAttribute('data-suffix') || '';
+    const rawText = el.textContent || '';
+    const fallbackTarget = parseInt(rawText.replace(/[^\d]/g, ''), 10) || 0;
 
-      const rawText = el.textContent || '';
-      const fallbackTarget = parseInt(rawText.replace(/[^\d]/g, ''), 10) || 0;
+    const target = targetAttr ? parseInt(targetAttr, 10) : fallbackTarget;
+    const compact = compactAttr === 'true';
+    const duration = 1200; // ms
+    const start = performance.now();
 
-      const target = targetAttr ? parseInt(targetAttr, 10) : fallbackTarget;
-      const compact = compactAttr === 'true';
-      const duration = 1200; // ms
-      const start = performance.now();
+    if (el.__counterRAF) cancelAnimationFrame(el.__counterRAF);
 
-      function tick(now){
-        const elapsed = Math.min(1, (now - start)/duration);
-        const eased = easeOutQuad(elapsed);
-        const current = Math.round(target * eased);
-        let text;
-        if(compact){
-          text = formatCompact(current).text;
-        } else {
-          text = current.toLocaleString();
-        }
-        el.textContent = text + suffixAttr;
-        if(elapsed < 1) requestAnimationFrame(tick);
-        else {
-          // finalize exact target formatting
-          const finalText = compact ? formatCompact(target).text : target.toLocaleString();
-          el.textContent = finalText + suffixAttr;
-        }
+    function tick(now){
+      const elapsed = Math.min(1, (now - start)/duration);
+      const eased = easeOutQuad(elapsed);
+      const current = Math.round(target * eased);
+      let text;
+      if(compact){
+        text = formatCompact(current).text;
+      } else {
+        text = current.toLocaleString();
       }
+      el.textContent = text + suffixAttr;
+      if(elapsed < 1) {
+        el.__counterRAF = requestAnimationFrame(tick);
+      } else {
+        const finalText = compact ? formatCompact(target).text : target.toLocaleString();
+        el.textContent = finalText + suffixAttr;
+        el.__counterRAF = 0;
+      }
+    }
 
-      requestAnimationFrame(tick);
-      obs.unobserve(el);
+    el.__counterRAF = requestAnimationFrame(tick);
+  }
+
+  function reset(el){
+    const suffixAttr = el.getAttribute('data-suffix') || '';
+    if (el.__counterRAF) cancelAnimationFrame(el.__counterRAF);
+    el.__counterRAF = 0;
+    el.textContent = '0' + suffixAttr;
+  }
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{
+      const el = entry.target;
+      if(entry.isIntersecting){
+        if (el.__inView) return; // prevent multiple triggers while visible
+        el.__inView = true;
+        animate(el);
+      } else {
+        el.__inView = false;
+        reset(el);
+      }
     });
-  },{threshold:0.4, rootMargin:'0px 0px -80px 0px'});
+  },{threshold:0.5, rootMargin:'0px 0px -10% 0px'});
 
   nodes.forEach(n=>io.observe(n));
 })();
@@ -519,6 +535,34 @@ window.addEventListener('load', () => {
       }
     });
   }
+})();
+
+// Animate hero progress bars on view
+(function(){
+  const hero = document.querySelector('.secondary-hero');
+  if(!hero) return;
+  const fills = hero.querySelectorAll('.hero-progress .progress-fill');
+  if(!fills.length) return;
+
+  const activate = () => {
+    fills.forEach((el)=>{
+      const width = parseInt(el.getAttribute('data-width') || '100', 10);
+      // cap between 0 and 100
+      const safe = Math.max(0, Math.min(100, width));
+      el.style.width = safe + '%';
+    });
+  };
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{
+      if(entry.isIntersecting){
+        activate();
+        observer.disconnect();
+      }
+    })
+  }, { threshold: 0.3 });
+
+  observer.observe(hero);
 })();
 
 // ------------------------------
