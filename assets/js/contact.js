@@ -26,9 +26,45 @@
         }
       });
     });
+
+    // Submit button gating based on message length (> 12 chars)
+    const messageField = form.querySelector('textarea[name="message"]');
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    function updateSubmitState(){
+      const length = (messageField?.value || '').trim().length;
+      const canSubmit = length > 12;
+      if (submitButton){
+        submitButton.disabled = !canSubmit;
+        submitButton.classList.toggle('hidden', !canSubmit);
+      }
+    }
+
+    if (messageField){
+      messageField.addEventListener('input', () => {
+        // revalidate message if needed and update submit visibility
+        if (messageField.classList.contains('error')) {
+          validateField(messageField);
+        }
+        updateSubmitState();
+      });
+      // Initialize state on load
+      updateSubmitState();
+    }
     
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+
+      // Enforce message min length client-side as well
+      const currentMessage = (form.querySelector('textarea[name="message"]').value || '').trim();
+      if (currentMessage.length <= 12) {
+        showNotification('Please enter at least 13 characters in the message.', 'error');
+        if (messageField) {
+          messageField.classList.add('error');
+        }
+        updateSubmitState();
+        return;
+      }
       
       // Validate all fields before submission
       let isValid = true;
@@ -90,6 +126,7 @@
         formCard.classList.add('success');
         showNotification('Thank you for reaching out! We will contact you shortly. 🎉', 'success');
         form.reset();
+        updateSubmitState();
         
         // Remove success state after animation
         setTimeout(() => {
@@ -160,6 +197,14 @@
     if (field.name === 'name' && value && value.length < 2) {
       isValid = false;
       errorMessage = 'Name must be at least 2 characters long';
+    }
+
+    // Message min length (> 12 characters)
+    if (field.name === 'message') {
+      if (value.length <= 12) {
+        isValid = false;
+        errorMessage = 'Message must be at least 13 characters long';
+      }
     }
     
     if (!isValid) {
