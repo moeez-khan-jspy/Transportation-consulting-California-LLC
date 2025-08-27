@@ -31,6 +31,10 @@ body { font-family: 'Inter', sans-serif; }
 .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .feature-card { background: #ffffff; border: 1px solid #e8eef5; border-radius: 12px; padding: 22px; box-shadow: 0 12px 28px rgba(13,38,76,.08); }
 .feature-icon { font-size: 26px; margin-bottom: 10px; }
+/* Ensure SVG feature icons render at a consistent size */
+.feature-icon .icon, .feature-icon svg { width: 26px; height: 26px; display: inline-block; vertical-align: middle; }
+.contact-icon .icon, .contact-icon svg { width: 16px; height: 16px; }
+.footer-contact-item .icon svg { width: 18px; height: 18px; }
 .feature-card h3 { color: #0f2740; font-weight: 800; margin-bottom: 8px; }
 .feature-card p { color: #5b6b80; }
 

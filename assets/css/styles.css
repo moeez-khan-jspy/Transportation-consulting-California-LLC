@@ -39,7 +39,8 @@ body {
 }
 
 .top-logo img {
-    height: 50px;
+    height: 56px;
+    width: auto;
 }
 
 /* Hide logo inside navbar; logo shows in top strip instead */
@@ -283,6 +284,18 @@ body {
     box-shadow: inset 0 0 0 2px rgba(11, 55, 96, 0.08);
 }
 
+/* Unified icon sizing and alignment */
+.icon { display: inline-block; width: 16px; height: 16px; vertical-align: middle; }
+.cta-button span .icon { width: 16px; height: 16px; color: #0b3760; }
+.service-btn span .icon { width: 14px; height: 14px; color: #d5560a; }
+.top-cta-button span .icon { width: 14px; height: 14px; color: #f97316; }
+.hero-cta span .icon { width: 16px; height: 16px; }
+.dropdown-arrow { display: inline-flex; align-items: center; justify-content: center; width: 14px; height: 14px; margin-left: 5px; }
+.dropdown-arrow svg { width: 100%; height: 100%; }
+/* Contact icon SVG sizing */
+.contact-icon svg { width: 18px; height: 18px; display: block; }
+.footer-contact-item .icon svg { width: 18px; height: 18px; display: block; }
+
 /* Keep arrow simple: no rotation */
 .cta-button:hover {
     background: linear-gradient(135deg, #0a2e51, #083044);
@@ -367,6 +380,9 @@ body {
         text-align: center;
         font-size: 12px;
     }
+
+    /* make top logo slightly larger on mobile */
+    .top-logo img { height: 56px; }
 
     .navbar {
         padding: 0;
@@ -506,8 +522,8 @@ body {
 }
 
 .hero h1 {
-    font-size: 4.2rem;
-    font-weight: 800;
+    font-size: 2.5rem;
+    font-weight: 650;
     line-height: 1.1;
     margin-bottom: 18px;
 }
@@ -1692,6 +1708,9 @@ body {
         width: 110px;
         height: 65px;
     }
+
+    /* keep logo readable on very small screens */
+    .top-logo img { height: 52px; }
 }
 
 /* Desktop wider cards: show 2 per view */
@@ -2454,7 +2473,7 @@ body {
     }
 
     .hero h1 {
-        font-size: 4.6rem;
+        font-size: 4.0rem;
         line-height: 1.05;
     }
 
