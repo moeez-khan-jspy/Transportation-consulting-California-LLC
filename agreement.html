@@ -8,7 +8,7 @@
     <meta name="robots" content="noarchive,index,follow">
     <meta name="googlebot" content="noarchive">
     <!-- Note: Update the favicon to your new company's logo -->
-    <link rel="icon" type="image/webp" href="assets/images/logo.jpeg" sizes="48x48">
+    <link rel="icon" type="image/webp" href="assets/images/logo.webp" sizes="48x48">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap"
@@ -1402,12 +1402,6 @@
                     <div class="error-message" id="accountNumberError" style="display: none;"></div>
                 </div>
                 <div class="form-field">
-                    <label for="routingName">Routing Number:</label>
-                    <input type="text" inputmode="numeric" id="routingName" name="routingName"
-                        placeholder="Enter your routing number" required>
-                    <div class="error-message" id="routingNameError" style="display: none;"></div>
-                </div>
-                <div class="form-field">
                     <label for="accountType">Account Type:</label>
                     <select id="accountType" name="accountType" required>
                         <option value="">Select an account type</option>
@@ -1438,7 +1432,7 @@
                     <h3>CARRIER OBLIGATIONS</h3>
                     <p>CARRIER must submit proof of delivery with its invoices, and the invoices must reflect that CARRIER delivered the freight to its final destination. a. BROKER agrees to arrange for the transportation of a shipper's freight with CARRIER pursuant to the terms of this Agreement, and to comply with all federal, state, and local laws and regulations pertaining to the brokerage services covered by this Agreement.</p>
                     <p>The Parties agree that BROKER'S responsibilities under this Agreement are limited to arranging for the transportation of a shipper's freight with CARRIER, and not actually performing the transportation.</p>
-                    <p><b>STOP FEE (REFUNDABLE):</b> The Carrier shall make a security deposit of $395 by direct payment, through instant payment methods to Northern Star Logistics Inc. It is a refundable fee upon the first delivery, along with the payment of the load, for the securement of the load. Once carrier pays $395, carrier must get a Receipt for the Deposit Fee by the representative. The security deposit shall be refundable upon the termination of this Agreement, subject to any outstanding obligations or damages incurred by the Carrier. The Carrier may terminate this Agreement with one week's written notice to the Company. Broker is responsible for Detention.</p>
+                    <p><b>SLOT FEE (REFUNDABLE):</b> The Carrier shall make a security deposit of $399 by direct payment, through instant payment methods to Northern Star Logistics Inc. It is a refundable fee upon the first delivery, along with the payment of the load, for the securement of the load. Once carrier pays $399, carrier must get a Receipt for the Deposit Fee by the representative. The security deposit shall be refundable upon the termination of this Agreement, subject to any outstanding obligations or damages incurred by the Carrier. The Carrier may terminate this Agreement with one week's written notice to the Company. Broker is responsible for Detention.</p>
                     <p><b>Accessorials/Incidentals:</b> To be eligible, Carrier must be checked in to shipper/receiver by the appointment time and submit all proof of detention, accessorials, and incidentals within 24-48 hours of delivery. Detention accrual begins 2 hours after appointment time if Broker is notified after 60 minutes of waiting. Provide time stamped BOL within 48 hours of delivery. Detention Rate: $40/hr after 2 hours (Max $200 per stop). Layover: $250. TONU: $200.</p>
                 </div>
                 <div class="terms-section">
@@ -1589,8 +1583,7 @@
                                     <tr>
                                         <td class="table-label">Banking:</td>
                                         <td class="table-value" colspan="3">
-                                            <span id="pdf-mobile-bankName"></span> | Acc: <span id="pdf-mobile-accountNumber"></span> | 
-                                            Routing: <span id="pdf-mobile-routingName"></span> | <span id="pdf-mobile-accountType"></span>
+                                            <span id="pdf-mobile-bankName"></span> | Acc: <span id="pdf-mobile-accountNumber"></span> | <span id="pdf-mobile-accountType"></span>
                                         </td>
                                     </tr>
                                 </table>
@@ -1660,10 +1653,6 @@
                                             <span class="value" id="pdf-accountNumber"></span>
                                         </div>
                                         <div class="pdf-detail-row">
-                                            <strong>Routing Number:</strong>
-                                            <span class="value" id="pdf-routingName"></span>
-                                        </div>
-                                        <div class="pdf-detail-row">
                                             <strong>Account Type:</strong>
                                             <span class="value" id="pdf-accountType"></span>
                                         </div>
@@ -1672,7 +1661,7 @@
                             </div>
                         </div>
                         <div class="pdf-logo">
-                            <img src="assets/images/logo.jpeg" alt="Northern Star Logistics Logo">
+                            <img src="assets/images/logo.webp" alt="Northern Star Logistics Logo">
                         </div>
                     </div>
 
@@ -1704,7 +1693,7 @@
                     <div class="pdf-section">
                         <div class="pdf-section-title">SLOT FEE (REFUNDABLE)</div>
                         <div class="pdf-section-content">
-                            <p>The Carrier shall make a security deposit of $395 by direct payment through instant payment methods to Northern Star Logistics Inc. This is a refundable fee, returned with the payment for the first delivered load, to secure the load. The Carrier must obtain a receipt for this deposit. The deposit is fully refundable upon termination of this Agreement, subject to any outstanding obligations or damages. The Carrier may terminate this Agreement with one week's written notice. Broker is responsible for Detention.</p>
+                            <p>The Carrier shall make a security deposit of $399 by direct payment through instant payment methods to Northern Star Logistics Inc. This is a refundable fee, returned with the payment for the first delivered load, to secure the load. The Carrier must obtain a receipt for this deposit. The deposit is fully refundable upon termination of this Agreement, subject to any outstanding obligations or damages. The Carrier may terminate this Agreement with one week's written notice. Broker is responsible for Detention.</p>
                         </div>
                     </div>
 
@@ -1853,7 +1842,6 @@
                     agreementDate: new Date().toISOString().split("T")[0],
                     bankName: "",
                     accountNumber: "",
-                    routingName: "",
                     accountType: ""
                 }, 
                 agreementInfo: {
@@ -1878,7 +1866,7 @@
                 state.carrierInfo = {
                     carrierName: "", carrierUSDOT: "", carrierPhone: "",
                     agreementDate: new Date().toISOString().split("T")[0],
-                    bankName: "", accountNumber: "", routingName: "", accountType: ""
+                    bankName: "", accountNumber: "", accountType: ""
                 };
                 state.agreementInfo = {
                     printName: "", title: "", signature: "",
@@ -1910,7 +1898,6 @@
                 if (state.currentStep === 1) {
                     if (state.carrierInfo.carrierPhone.trim() && !/^[\d\s\-()+]+$/.test(state.carrierInfo.carrierPhone)) errors.carrierPhone = "Invalid phone number format.";
                     if (state.carrierInfo.accountNumber.trim() && !/^\d+$/.test(state.carrierInfo.accountNumber)) errors.accountNumber = "Account number must contain only digits.";
-                    if (state.carrierInfo.routingName.trim() && !/^\d+$/.test(state.carrierInfo.routingName)) errors.routingName = "Routing number must contain only digits.";
                 } else if (state.currentStep === 3) {
                     if (state.agreementInfo.email.trim() && !/^\S+@\S+\.\S+$/.test(state.agreementInfo.email)) errors.email = "Please enter a valid email address.";
                 }
@@ -2006,7 +1993,6 @@
                     document.getElementById("pdf-agreementDate").textContent = carrierInfo.agreementDate || " ";
                     document.getElementById("pdf-bankName").textContent = carrierInfo.bankName || " ";
                     document.getElementById("pdf-accountNumber").textContent = carrierInfo.accountNumber || " ";
-                    document.getElementById("pdf-routingName").textContent = carrierInfo.routingName || " ";
                     document.getElementById("pdf-accountType").textContent = carrierInfo.accountType || " ";
                 }
                 
@@ -2018,7 +2004,6 @@
                     document.getElementById("pdf-mobile-agreementDate").textContent = carrierInfo.agreementDate || " ";
                     document.getElementById("pdf-mobile-bankName").textContent = carrierInfo.bankName || " ";
                     document.getElementById("pdf-mobile-accountNumber").textContent = carrierInfo.accountNumber || " ";
-                    document.getElementById("pdf-mobile-routingName").textContent = carrierInfo.routingName || " ";
                     document.getElementById("pdf-mobile-accountType").textContent = carrierInfo.accountType || " ";
                 }
                 

@@ -191,21 +191,21 @@
   const testimonials = [
     {
       text:
-        "Northern Start Logistics Inc has completely transformed the way we handle our shipments. From pickup to delivery, everything is tracked, timely, and well-managed. We've been able to cut costs and reduce delays across the board",
+        "Northern Star Logistics Inc has completely transformed the way we handle our shipments. From pickup to delivery, everything is tracked, timely, and well-managed. We've been able to cut costs and reduce delays across the board",
       author: 'Matt Henry',
       position: 'Supply Chain Manager',
       image: '/placeholder.svg?height=60&width=60'
     },
     {
       text:
-        'Working with Northern Start Logistics Inc has been a game-changer for our business. Their dedicated lanes program gave us the consistency we needed to grow our operations.',
+        'Working with Northern Star Logistics Inc has been a game-changer for our business. Their dedicated lanes program gave us the consistency we needed to grow our operations.',
       author: 'Sarah Johnson',
       position: 'Fleet Manager',
       image: '/placeholder.svg?height=60&width=60'
     },
     {
       text:
-        'The team at Northern Start Logistics Inc goes above and beyond. Their support with TWIC cards and insurance made getting started so much easier than we expected.',
+        'The team at Northern Star Logistics Inc goes above and beyond. Their support with TWIC cards and insurance made getting started so much easier than we expected.',
       author: 'Mike Rodriguez',
       position: 'Owner-Operator',
       image: '/placeholder.svg?height=60&width=60'
@@ -669,7 +669,7 @@ window.addEventListener('load', () => {
   // Watermark in DevTools console
   try {
     const msg = [
-      '%cNorthern Start Logistics Inc',
+      '%cNorthern Star Logistics Inc',
       'font-weight:700;font-size:14px;color:#0b3760;',
       '\nContent is protected by terms of use. Please contact us for licensing.'
     ];
