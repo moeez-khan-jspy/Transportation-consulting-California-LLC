@@ -93,7 +93,7 @@
         const contactData = {
           name: formData.get('name').trim(),
           email: formData.get('email').trim(),
-          subject: formData.get('subject')?.trim() || 'Contact Form Submission from Northern Star Logistics',
+          subject: formData.get('subject')?.trim() || 'Contact Form Submission from Transportation Consulting California LLC',
           phone: formData.get('phone')?.trim() || '',
           message: formData.get('message')?.trim() || ''
         };
@@ -104,7 +104,7 @@
         }
         
         // Send to backend API
-        const response = await fetch('https://nothern-star-logistic-inc-backend.vercel.app/api/email/contact', {
+        const response = await fetch('https://transportation-consulting-llc-backe.vercel.app/api/email/contact', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
